@@ -1,0 +1,8 @@
+app/build/
+.gradle/
+build/
+local.properties
+venv/
+*.apk
+*.dex
+*.class
