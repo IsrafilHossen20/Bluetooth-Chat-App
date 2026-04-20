@@ -1,0 +1,50 @@
+[
+    {
+        "merged": "com.example.bluetoothchat.app-merged_res-35:/layout_activity_main.xml.flat",
+        "source": "com.example.bluetoothchat.app-main-37:/layout/activity_main.xml"
+    },
+    {
+        "merged": "com.example.bluetoothchat.app-merged_res-35:/drawable_bg_message_sent.xml.flat",
+        "source": "com.example.bluetoothchat.app-main-37:/drawable/bg_message_sent.xml"
+    },
+    {
+        "merged": "com.example.bluetoothchat.app-merged_res-35:/drawable_bg_circle_btn.xml.flat",
+        "source": "com.example.bluetoothchat.app-main-37:/drawable/bg_circle_btn.xml"
+    },
+    {
+        "merged": "com.example.bluetoothchat.app-merged_res-35:/drawable_bg_message_recv.xml.flat",
+        "source": "com.example.bluetoothchat.app-main-37:/drawable/bg_message_recv.xml"
+    },
+    {
+        "merged": "com.example.bluetoothchat.app-merged_res-35:/xml_file_paths.xml.flat",
+        "source": "com.example.bluetoothchat.app-main-37:/xml/file_paths.xml"
+    },
+    {
+        "merged": "com.example.bluetoothchat.app-merged_res-35:/drawable_bg_input_pill.xml.flat",
+        "source": "com.example.bluetoothchat.app-main-37:/drawable/bg_input_pill.xml"
+    },
+    {
+        "merged": "com.example.bluetoothchat.app-merged_res-35:/drawable_bg_message.xml.flat",
+        "source": "com.example.bluetoothchat.app-main-37:/drawable/bg_message.xml"
+    },
+    {
+        "merged": "com.example.bluetoothchat.app-merged_res-35:/layout_activity_settings.xml.flat",
+        "source": "com.example.bluetoothchat.app-main-37:/layout/activity_settings.xml"
+    },
+    {
+        "merged": "com.example.bluetoothchat.app-merged_res-35:/drawable_ic_bitcoin_logo.png.flat",
+        "source": "com.example.bluetoothchat.app-main-37:/drawable/ic_bitcoin_logo.png"
+    },
+    {
+        "merged": "com.example.bluetoothchat.app-merged_res-35:/drawable_ic_gear.xml.flat",
+        "source": "com.example.bluetoothchat.app-main-37:/drawable/ic_gear.xml"
+    },
+    {
+        "merged": "com.example.bluetoothchat.app-merged_res-35:/drawable_ic_send.xml.flat",
+        "source": "com.example.bluetoothchat.app-main-37:/drawable/ic_send.xml"
+    },
+    {
+        "merged": "com.example.bluetoothchat.app-merged_res-35:/layout_item_message.xml.flat",
+        "source": "com.example.bluetoothchat.app-main-37:/layout/item_message.xml"
+    }
+]

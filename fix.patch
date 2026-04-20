@@ -1,0 +1,63 @@
+--- app/src/main/java/com/example/bluetoothchat/MainActivity.java
++++ app/src/main/java/com/example/bluetoothchat/MainActivity.java
+@@ -83,6 +83,8 @@
+         setContentView(R.layout.activity_main);
+ 
+         userName = "User_" + (int) (Math.random() * 100);
+         dbHelper = new ChatDbHelper(this);
+ 
+@@ -107,7 +109,16 @@
+             b.setView(input);
+             b.setPositiveButton("Save", (dialog, which) -> {
+                 String newName = input.getText().toString().trim();
+-                if (!newName.isEmpty()) userName = newName;
++                if (!newName.isEmpty() && !newName.equals(userName)) {
++                    userName = newName;
++                    if (nearbyManager != null) {
++                        nearbyManager.stopNetworking();
++                        nearbyManager = new NearbyManager(MainActivity.this, userName, MainActivity.this);
++                        nearbyManager.startNetworking();
++                        activeConnections.clear();
++                        discoveredEndpointIds.clear();
++                        discoveredDisplayList.clear();
++                        updateActiveUsers();
++                        Toast.makeText(MainActivity.this, "Username updated & network restarted", Toast.LENGTH_SHORT).show();
++                    }
++                }
+             });
+             b.setNegativeButton("Cancel", null);
+@@ -151,10 +162,8 @@
+         messageList = new ArrayList<>();
+         messageAdapter = new MessageAdapter(messageList);
+         messageAdapter.setOnMessageLongClickListener((msg, position) -> {
+             if (msg.isSent()) {
+                 new AlertDialog.Builder(this)
+                     .setTitle("Unsend Message")
+                     .setMessage("Remove this message for everyone?")
+                     .setPositiveButton("Unsend", (dialog, which) -> {
+-                        String targetId = "GROUP".equals(currentRoomId) ? null : currentRoomId;
+-                        nearbyManager.sendText("UNSEND::" + msg.getUuid(), targetId);
++                        nearbyManager.sendText("UNSEND::" + msg.getUuid(), null);
+                         dbHelper.getWritableDatabase().execSQL("DELETE FROM messages WHERE uuid=?", new String[]{msg.getUuid()});
+@@ -349,6 +358,8 @@
+                 String recipientName = parts[4];
+                 actualText = parts[5];
+                 
++                if (userName.equals(senderName)) return; // Avoid echoed mesh messages
++
+                 if ("PRIVATE".equals(roomMarker) && !userName.equals(recipientName)) {
+                     return; // Message is not for me, drop it!
+                 }
+             } else if (parts.length == 5) {
+@@ -357,6 +368,8 @@
+                 roomMarker = parts[2];
+                 senderName = parts[3];
+                 actualText = parts[4];
++                
++                if (userName.equals(senderName)) return;
+             }
+         }
+@@ -375,6 +388,8 @@
+     public void onFileReceived(String endpointId, String sender, android.net.Uri payloadUri, File payloadFile, String fileName, long payloadId, String roomMarkerStr) {
++        if (userName.equals(sender)) return; // Avoid echoed mesh message
+         String roomMarker = roomMarkerStr;

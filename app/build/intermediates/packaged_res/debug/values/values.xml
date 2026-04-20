@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#000000</color>
+    <color name="main_bg">#C4A484</color>
+    <color name="main_text">#FFFFFF</color>
+    <color name="purple_200">#000000</color>
+    <color name="purple_500">#000000</color>
+    <color name="purple_700">#000000</color>
+    <color name="teal_200">#C4A484</color>
+    <color name="teal_700">#FFFFFF</color>
+    <color name="terminal_black">#000000</color>
+    <color name="terminal_dark_green">#194D14</color>
+    <color name="terminal_green">#39FF14</color>
+    <color name="white">#FFFFFF</color>
+    <string name="app_name">Bluetooth Chat Java</string>
+    <style name="Theme.BluetoothChatJava" parent="Theme.MaterialComponents.DayNight.DarkActionBar">
+        <item name="colorPrimary">@color/purple_500</item>
+        <item name="colorPrimaryVariant">@color/purple_700</item>
+        <item name="colorOnPrimary">@color/white</item>
+    </style>
+</resources>

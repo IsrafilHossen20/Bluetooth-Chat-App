@@ -1,0 +1,10 @@
+--- app/src/main/java/com/example/bluetoothchat/NearbyManager.java
++++ app/src/main/java/com/example/bluetoothchat/NearbyManager.java
+@@ -178,7 +178,6 @@
+         public void onEndpointFound(@NonNull String endpointId, @NonNull DiscoveredEndpointInfo info) {
+             // Auto-connect to form Mesh! Handshakes negotiated later via generic payload.
+             connectionsClient.requestConnection(localUserName, endpointId, connectionLifecycleCallback);
+-            listener.onUserConnected(endpointId, info.getEndpointName());
+         }
+ 
+         @Override
